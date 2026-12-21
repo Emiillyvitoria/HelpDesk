@@ -80,4 +80,51 @@ router.get("/", async (req, res) => {
   }
 });
 
+// Login de usuário
+router.post("/login", async (req, res) => {
+  try {
+    const { email, senha } = req.body;
+
+    if (!email || !senha) {
+      return res.status(400).json({
+        erro: "Informe o e-mail e a senha.",
+      });
+    }
+
+    const usuario = await prisma.usuario.findUnique({
+      where: { email },
+    });
+
+    if (!usuario) {
+      return res.status(401).json({
+        erro: "E-mail ou senha incorretos.",
+      });
+    }
+
+    const senhaValida = await bcrypt.compare(
+      senha,
+      usuario.senha
+    );
+
+    if (!senhaValida) {
+      return res.status(401).json({
+        erro: "E-mail ou senha incorretos.",
+      });
+    }
+
+    const { senha: _, ...usuarioSemSenha } = usuario;
+
+    return res.json({
+      mensagem: "Login realizado com sucesso!",
+      usuario: usuarioSemSenha,
+    });
+  } catch (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      erro: "Erro ao realizar login.",
+    });
+  }
+});
+
 export default router;

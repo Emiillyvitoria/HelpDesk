@@ -1,18 +1,37 @@
 import { useState } from "react";
 import { Headset, Lock, Mail } from "lucide-react";
+import api from "../services/api";
 
 interface LoginProps {
-  onLogin: () => void;
+  onLogin: (usuario: any) => void;
   onRegister: () => void;
 }
 
 export default function Login({ onLogin, onRegister }: LoginProps) {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
+  const [erro, setErro] = useState("");
+  const [carregando, setCarregando] = useState(false);
 
-  function entrar(event: React.FormEvent) {
+  async function entrar(event: React.FormEvent) {
     event.preventDefault();
-    onLogin();
+    setErro("");
+    setCarregando(true);
+
+    try {
+      const resposta = await api.post("/usuarios/login", {
+        email,
+        senha,
+      });
+
+      onLogin(resposta.data.usuario);
+    } catch (error: any) {
+      setErro(
+        error.response?.data?.erro || "Não foi possível realizar o login."
+      );
+    } finally {
+      setCarregando(false);
+    }
   }
 
   return (
@@ -68,14 +87,26 @@ export default function Login({ onLogin, onRegister }: LoginProps) {
               </div>
             </div>
 
-            <button className="w-full rounded-lg bg-blue-700 py-3 font-semibold text-white hover:bg-blue-800">
-              Entrar
+            {erro && (
+              <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+                {erro}
+              </p>
+            )}
+
+            <button
+              disabled={carregando}
+              className="w-full rounded-lg bg-blue-700 py-3 font-semibold text-white disabled:opacity-50"
+            >
+              {carregando ? "Entrando..." : "Entrar"}
             </button>
           </form>
 
           <p className="mt-6 text-center text-sm text-slate-500">
             Ainda não possui conta?{" "}
-            <button onClick={onRegister} className="font-semibold text-blue-700">
+            <button
+              onClick={onRegister}
+              className="font-semibold text-blue-700"
+            >
               Cadastre-se
             </button>
           </p>
