@@ -1,63 +1,22 @@
-# 🎓 HelpDesk Campus
+# 💜 HelpDesk Campus
 
-**Sistema de gerenciamento de chamados de suporte técnico em ambientes acadêmicos.**
+Sistema web de gerenciamento de chamados técnicos, desenvolvido para organizar solicitações de suporte e facilitar o acompanhamento dos atendimentos.
 
-O HelpDesk Campus é uma aplicação web desenvolvida para facilitar o registro, gerenciamento e acompanhamento de solicitações de suporte técnico em instituições de ensino.
+## 📌 Sobre o projeto
 
-A plataforma busca conectar alunos, técnicos e administradores em um único ambiente, proporcionando maior organização, controle e transparência no atendimento.
+O HelpDesk Campus é um projeto Full Stack que simula uma central de atendimento técnico. A aplicação permite que usuários realizem cadastros, abram chamados e acompanhem suas solicitações, enquanto técnicos podem visualizar e atualizar o andamento dos atendimentos.
 
----
+## 🚀 Funcionalidades
 
-## 🚧 Status do projeto
-
-**Em desenvolvimento.**
-
-O projeto está sendo desenvolvido gradualmente, priorizando inicialmente as funcionalidades principais, segurança e controle de permissões.
-
-## 🎯 Objetivos
-
-- Centralizar solicitações de suporte técnico.
-- Facilitar a comunicação entre alunos e técnicos.
-- Organizar o fluxo de atendimento.
-- Permitir o acompanhamento dos chamados.
-- Implementar controle de acesso conforme o perfil do usuário.
-
-## ⚙️ Funcionalidades
-
-### Implementadas
-- [x] Cadastro de usuários.
-- [x] Login.
-- [x] Criptografia de senhas com bcryptjs.
-- [x] Integração com banco de dados SQLite.
-- [x] Criação de chamados.
-- [x] Listagem de chamados.
-- [x] Associação de chamados aos usuários.
-- [x] Alteração de status dos chamados.
-- [x] Perfis de usuário.
-
-### Em desenvolvimento
-- [ ] Autenticação com JWT.
-- [ ] Proteção de rotas.
-- [ ] Controle de permissões por perfil.
-- [ ] Pesquisa e filtros de chamados.
-- [ ] Visualização detalhada dos chamados.
-- [ ] Dashboard com indicadores.
-- [ ] Interface visual responsiva.
-- [ ] Gerenciamento administrativo.
-
-## 👥 Perfis de usuário
-
-| Perfil | Descrição |
-|---|---|
-| ALUNO | Registra e acompanha seus chamados. |
-| TECNICO | Visualiza e realiza atendimentos. |
-| ADMIN | Gerencia usuários e chamados. |
-
-## 📌 Status dos chamados
-
-- 🟡 `ABERTO`
-- 🔵 `EM_ANDAMENTO`
-- 🟢 `CONCLUÍDO`
+- [x] Cadastro de usuários
+- [x] Login
+- [x] Abertura de chamados
+- [x] Definição de categoria e prioridade
+- [x] Listagem de chamados
+- [x] Acompanhamento de status
+- [x] Atualização de status pelo perfil técnico
+- [x] Dashboard com indicadores
+- [x] Interface responsiva com identidade visual personalizada
 
 ## 🛠️ Tecnologias utilizadas
 
@@ -76,12 +35,7 @@ O projeto está sendo desenvolvido gradualmente, priorizando inicialmente as fun
 - TypeScript
 - Prisma ORM
 - SQLite
-- bcryptjs
-
-### Segurança
-- JWT (planejado)
-- Middleware de autenticação (planejado)
-- Controle de acesso por perfil (planejado)
+- Bcryptjs
 
 ## 📂 Estrutura do projeto
 
@@ -91,65 +45,45 @@ HelpDesk/
 │   └── src/
 │       ├── components/
 │       ├── pages/
-│       ├── services/
-│       ├── App.tsx
-│       └── index.css
+│       └── services/
 │
-├── backend/
-│   ├── prisma/
-│   │   └── schema.prisma
-│   └── src/
-│       ├── routes/
-│       │   ├── usuarios.ts
-│       │   └── chamados.ts
-│       ├── prisma.ts
-│       └── server.ts
-│
-└── README.md
+└── backend/
+    ├── prisma/
+    └── src/
+        └── routes/
 ```
 
-## 💻 Execução do projeto
+## ▶️ Como executar
 
-A aplicação possui duas partes independentes: frontend e backend.
+### Backend
 
-A instalação das dependências e a configuração das variáveis de ambiente serão documentadas nesta seção após a finalização da estrutura de desenvolvimento.
+```bash
+cd backend
+npm install
+npx prisma migrate dev
+npm run dev
+```
 
-## 🗺️ Roadmap
+### Frontend
 
-- [x] Desenvolvimento da estrutura inicial.
-- [x] Implementação do cadastro e login.
-- [x] Integração com banco de dados.
-- [x] Implementação do gerenciamento básico de chamados.
-- [ ] Implementação de autenticação JWT.
-- [ ] Implementação de permissões.
-- [ ] Desenvolvimento das funcionalidades adicionais.
-- [ ] Construção da interface visual.
-- [ ] Testes e melhorias.
-- [ ] Documentação completa.
-- [ ] Versão final.
+Em outro terminal:
 
-## 🎨 Identidade visual
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-A identidade visual planejada utiliza tons de roxo e lilás, buscando transmitir modernidade, organização e profissionalismo.
+## 🎯 Objetivo de aprendizagem
 
-Paleta planejada:
+Este projeto foi desenvolvido com o propósito de praticar desenvolvimento Full Stack, integração entre aplicações, criação de APIs REST, persistência de dados e construção de interfaces web.
 
-| Cor | Código |
-|---|---|
-| Roxo principal | `#7C3AED` |
-| Roxo escuro | `#211536` |
-| Lilás | `#A78BFA` |
-| Fundo | `#F8F6FC` |
-| Branco | `#FFFFFF` |
+## 📌 Status
 
-## 📚 Objetivo acadêmico
+**Etapa principal de desenvolvimento concluída.**
 
-Este projeto também tem como finalidade aplicar conhecimentos de desenvolvimento web, integração entre frontend e backend, bancos de dados, autenticação, segurança e organização de software.
-
-## 👩‍💻 Desenvolvimento
-
-Projeto desenvolvido individualmente como iniciativa acadêmica e de construção de portfólio na área de desenvolvimento de software.
+Projeto acadêmico e de portfólio, sujeito a melhorias e evoluções futuras.
 
 ---
 
-**HelpDesk Campus — Tecnologia para organizar e melhorar o atendimento acadêmico.**
+Desenvolvido como parte da minha jornada de aprendizado em desenvolvimento de software. 💜
