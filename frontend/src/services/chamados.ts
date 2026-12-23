@@ -1,4 +1,11 @@
+
 import api from "./api";
+
+export interface UsuarioChamado {
+  id: number;
+  nome: string;
+  email: string;
+}
 
 export interface Chamado {
   id: number;
@@ -9,33 +16,38 @@ export interface Chamado {
   status: string;
   usuarioId: number;
   criadoEm: string;
-  usuario?: {
-    id: number;
-    nome: string;
-    email: string;
-  };
+  atualizadoEm?: string;
+  usuario?: UsuarioChamado;
 }
 
-export async function listarChamados() {
-  const resposta = await api.get<Chamado[]>("/chamados");
-  return resposta.data;
-}
-
-export async function criarChamado(dados: {
+export interface DadosNovoChamado {
   titulo: string;
   descricao: string;
   categoria: string;
   prioridade: string;
   usuarioId: number;
-}) {
-  const resposta = await api.post("/chamados", dados);
+}
+
+export async function listarChamados(): Promise<Chamado[]> {
+  const resposta = await api.get<Chamado[]>("/chamados");
   return resposta.data;
 }
 
-export async function atualizarStatus(id: number, status: string) {
-  const resposta = await api.patch(`/chamados/${id}/status`, {
-    status,
-  });
+export async function criarChamado(
+  dados: DadosNovoChamado
+): Promise<Chamado> {
+  const resposta = await api.post<Chamado>("/chamados", dados);
+  return resposta.data;
+}
+
+export async function atualizarStatus(
+  id: number,
+  status: string
+): Promise<Chamado> {
+  const resposta = await api.patch<Chamado>(
+    `/chamados/${id}/status`,
+    { status }
+  );
 
   return resposta.data;
 }
